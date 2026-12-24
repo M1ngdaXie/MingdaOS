@@ -1,28 +1,17 @@
 .mobile-statusbar {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
+  inset: 0 0 auto;
   height: var(--mobile-statusbar-height);
-  background: #0d0d1a;
-  border-bottom: 2px solid rgba(0, 255, 255, 0.25);
+  z-index: 1000;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 14px;
-  z-index: 1000;
+  padding: env(safe-area-inset-top, 0px) 16px 3px;
+  font-family: var(--font-pixel);
+  font-size: 17px;
+  font-weight: 600;
+  background: var(--paper);
+  border-bottom: 3px solid var(--outline);
+  box-shadow: inset 0 -3px 0 var(--wood);
 }
-
-.mobile-statusbar-logo {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  color: var(--pixel-cyan);
-  letter-spacing: 0.5px;
-}
-
-.mobile-statusbar-clock {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--pixel-cyan);
-  letter-spacing: 1px;
-}
+.mobile-statusbar-logo { display: flex; align-items: center; gap: 6px; }

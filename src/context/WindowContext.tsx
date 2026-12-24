@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useReducer, useCallback } from 'react';
 import type { OSState, OSAction, WindowState } from '../types';
-import { APPS } from '../config/apps';
+import { APPS, wallpaperForHour } from '../config/apps';
 import { MENUBAR_HEIGHT, DOCK_HEIGHT } from '../config/layout';
 
 function initWindows(): Record<string, WindowState> {
@@ -24,7 +24,7 @@ function initWindows(): Record<string, WindowState> {
 const initialState: OSState = {
   windows: initWindows(),
   topZ: 10,
-  wallpaper: 0,
+  wallpaper: wallpaperForHour(new Date().getHours()),
   activeAppId: null,
 };
 

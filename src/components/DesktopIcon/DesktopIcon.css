@@ -1,39 +1,24 @@
 .desktop-icon {
+  width: 92px;
+  padding: 8px 2px 6px;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 6px;
   cursor: default;
-  width: 72px;
-  padding: 6px;
-  border-radius: 0;
-  transition: background 0.1s;
 }
-
-.desktop-icon:hover {
-  background: rgba(0, 255, 255, 0.08);
-}
-
-.desktop-icon-img {
-  width: 56px;
-  height: 56px;
-  border-radius: 0;
-  border: 2px solid #000;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 28px;
-  box-shadow: 3px 3px 0 #000;
-}
+.desktop-icon svg { filter: drop-shadow(0 3px 0 rgba(59, 33, 23, .35)); }
+.desktop-icon:hover svg { transform: translateY(-3px); }
 
 .desktop-icon-label {
-  font-size: 8px;
-  color: var(--pixel-cyan);
-  text-align: center;
-  text-shadow: 1px 1px 0 #000;
-  max-width: 72px;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  padding: 0 6px 1px;
+  font-family: var(--font-pixel);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.3;
   white-space: nowrap;
-  letter-spacing: 0.5px;
+  color: var(--ink);
+  background: var(--paper);
 }
+.desktop-icon:hover .desktop-icon-label,
+.desktop-icon:focus .desktop-icon-label { background: var(--gold); }

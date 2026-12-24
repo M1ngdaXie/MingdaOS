@@ -14,9 +14,9 @@ export const APPS: AppConfig[] = [
   {
     id: 'about',
     title: 'About Me',
-    emoji: '👤',
-    iconGradient: 'linear-gradient(135deg, #0a84ff, #bf5af2)',
-    defaultSize: { width: 560, height: 420 },
+    icon: 'about',
+    pinned: true,
+    defaultSize: { width: 580, height: 520 },
     defaultPosition: { x: 120, y: 80 },
     component: AboutMe,
     desktopPosition: { col: 0, row: 0 },
@@ -24,8 +24,8 @@ export const APPS: AppConfig[] = [
   {
     id: 'projects',
     title: 'Projects',
-    emoji: '💻',
-    iconGradient: 'linear-gradient(135deg, #30d158, #0a84ff)',
+    icon: 'projects',
+    pinned: true,
     defaultSize: { width: 660, height: 500 },
     defaultPosition: { x: 160, y: 100 },
     component: Projects,
@@ -34,8 +34,8 @@ export const APPS: AppConfig[] = [
   {
     id: 'terminal',
     title: 'Terminal',
-    emoji: '⌨️',
-    iconGradient: 'linear-gradient(135deg, #1e1e28, #3a3a4a)',
+    icon: 'terminal',
+    pinned: true,
     defaultSize: { width: 640, height: 420 },
     defaultPosition: { x: 200, y: 120 },
     component: Terminal,
@@ -44,9 +44,9 @@ export const APPS: AppConfig[] = [
   {
     id: 'links',
     title: 'Links',
-    emoji: '🔗',
-    iconGradient: 'linear-gradient(135deg, #64d2ff, #0a84ff)',
-    defaultSize: { width: 400, height: 360 },
+    icon: 'links',
+    pinned: true,
+    defaultSize: { width: 420, height: 430 },
     defaultPosition: { x: 240, y: 140 },
     component: Links,
     desktopPosition: { col: 1, row: 1 },
@@ -54,8 +54,7 @@ export const APPS: AppConfig[] = [
   {
     id: 'alfred',
     title: 'Alfred',
-    emoji: '☠️',
-    iconGradient: 'linear-gradient(135deg, #ff453a, #bf5af2)',
+    icon: 'alfred',
     defaultSize: { width: 520, height: 380 },
     defaultPosition: { x: 280, y: 160 },
     component: Alfred,
@@ -64,9 +63,8 @@ export const APPS: AppConfig[] = [
   {
     id: 'chengyu',
     title: '成语填空',
-    emoji: '🀄',
-    iconGradient: 'linear-gradient(135deg, #ffd60a, #ff453a)',
-    defaultSize: { width: 460, height: 360 },
+    icon: 'chengyu',
+    defaultSize: { width: 480, height: 470 },
     defaultPosition: { x: 320, y: 180 },
     component: Chengyu,
     desktopPosition: { col: 1, row: 2 },
@@ -74,8 +72,7 @@ export const APPS: AppConfig[] = [
   {
     id: 'poker',
     title: 'Poker',
-    emoji: '🎲',
-    iconGradient: 'linear-gradient(135deg, #30d158, #ffd60a)',
+    icon: 'poker',
     defaultSize: { width: 500, height: 400 },
     defaultPosition: { x: 360, y: 200 },
     component: Poker,
@@ -84,8 +81,7 @@ export const APPS: AppConfig[] = [
   {
     id: 'trash',
     title: 'Trash',
-    emoji: '🗑️',
-    iconGradient: 'linear-gradient(135deg, #636366, #48484a)',
+    icon: 'trash',
     defaultSize: { width: 380, height: 300 },
     defaultPosition: { x: 400, y: 220 },
     component: Trash,
@@ -94,9 +90,7 @@ export const APPS: AppConfig[] = [
   {
     id: 'collab',
     title: 'Collab',
-    emoji: '',
-    iconGradient: 'linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02))',
-    iconImage: withVersion('/docnest-icon-32.png'),
+    icon: 'collab',
     defaultSize: { width: 400, height: 360 },
     defaultPosition: { x: 0, y: 0 },
     component: Links,
@@ -106,8 +100,7 @@ export const APPS: AppConfig[] = [
   {
     id: 'treehole',
     title: 'Treehole',
-    emoji: '🌳',
-    iconGradient: 'linear-gradient(135deg, #1a3a1a, #2d5a2d)',
+    icon: 'treehole',
     defaultSize: { width: 680, height: 520 },
     defaultPosition: { x: 180, y: 100 },
     component: Treehole,
@@ -116,21 +109,16 @@ export const APPS: AppConfig[] = [
 ];
 
 export const WALLPAPERS = [
-  // Dot grid — dark with subtle cyan dot pattern
-  `radial-gradient(circle, rgba(0,255,255,0.07) 1px, transparent 1px),
-   radial-gradient(circle, rgba(0,255,255,0.04) 1px, transparent 1px),
-   linear-gradient(135deg, #050510 0%, #080818 100%)`,
-  // Scanlines — horizontal line texture
-  `repeating-linear-gradient(
-     0deg,
-     transparent,
-     transparent 2px,
-     rgba(0,255,255,0.03) 2px,
-     rgba(0,255,255,0.03) 4px
-   ),
-   linear-gradient(135deg, #050510 0%, #06060f 100%)`,
-  // Solid dark — flat and minimal
-  `linear-gradient(135deg, #050510 0%, #080818 100%)`,
-  // Pixel city — neon cityscape
-  `url(${withVersion('/wallpaper-city.png')})`,
-];
+  '/wallpaper-farm-day.png',
+  '/wallpaper-farm-sunset.png',
+  '/wallpaper-farm-night.png',
+  '/wallpaper-farm-snow.png',
+  '/wallpaper-city.png',
+].map(withVersion);
+
+/** Index of the wallpaper that matches the visitor's local time of day. */
+export function wallpaperForHour(hour: number): number {
+  if (hour >= 6 && hour < 17) return 0;
+  if (hour >= 17 && hour < 20) return 1;
+  return 2;
+}

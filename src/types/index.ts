@@ -1,4 +1,5 @@
 import type { ComponentType } from 'react';
+import type { IconName } from '../components/PixelIcon/icons';
 
 export interface WindowState {
   id: string;
@@ -15,14 +16,14 @@ export interface WindowState {
 export interface AppConfig {
   id: string;
   title: string;
-  emoji: string;
-  iconGradient: string;
+  icon: IconName;
+  /** Always shown in the dock; other apps appear there only while open. */
+  pinned?: boolean;
   defaultSize: { width: number; height: number };
   defaultPosition: { x: number; y: number };
   component: ComponentType;
   desktopPosition: { col: number; row: number };
   externalUrl?: string;
-  iconImage?: string;
 }
 
 export interface OSState {
