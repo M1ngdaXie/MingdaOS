@@ -1,24 +1,19 @@
 import { useEffect, useState } from 'react';
+import PixelIcon from '../PixelIcon/PixelIcon';
 import './MobileStatusBar.css';
 
 export default function MobileStatusBar() {
-  const [time, setTime] = useState(() => formatTime(new Date()));
+  const [now, setNow] = useState(() => new Date());
 
   useEffect(() => {
-    const id = setInterval(() => setTime(formatTime(new Date())), 1000);
+    const id = setInterval(() => setNow(new Date()), 1000);
     return () => clearInterval(id);
   }, []);
 
   return (
-    <div className="mobile-statusbar">
-      <span className="mobile-statusbar-logo">[ MingdaOS ]</span>
-      <span className="mobile-statusbar-clock">{time}</span>
-    </div>
+    <header className="mobile-statusbar">
+      <span className="mobile-statusbar-logo"><PixelIcon name="treehole" size={24} /> MingdaOS</span>
+      <time>{now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}</time>
+    </header>
   );
-}
-
-function formatTime(d: Date) {
-  const hh = String(d.getUTCHours()).padStart(2, '0');
-  const mm = String(d.getUTCMinutes()).padStart(2, '0');
-  return `${hh}:${mm}`;
 }

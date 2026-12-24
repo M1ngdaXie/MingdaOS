@@ -11,6 +11,7 @@ interface Props {
 export default function MobileAppView({ appId, onBack }: Props) {
   const app = APPS.find(a => a.id === appId);
   const touchStartY = useRef<number | null>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
 
   if (!app) return null;
 
@@ -23,7 +24,10 @@ export default function MobileAppView({ appId, onBack }: Props) {
       animate={{ x: 0 }}
       exit={{ x: '100%' }}
       transition={{ duration: 0.22, ease: 'easeOut' }}
-      onTouchStart={e => { touchStartY.current = e.touches[0].clientY; }}
+      onTouchStart={e => {
+        // Only a pull from the very top goes back; otherwise it is a normal scroll
+        touchStartY.current = contentRef.current?.scrollTop ? null : e.touches[0].clientY;
+      }}
       onTouchEnd={e => {
         if (touchStartY.current !== null && e.changedTouches[0].clientY - touchStartY.current > 60) onBack();
         touchStartY.current = null;
@@ -31,12 +35,12 @@ export default function MobileAppView({ appId, onBack }: Props) {
     >
       <div className="mobile-app-topbar">
         <button className="mobile-back-btn" onClick={onBack}>
-          ← HOME
+          ← Home
         </button>
         <span className="mobile-app-title">{app.title}</span>
         <span className="mobile-app-topbar-spacer" />
       </div>
-      <div className="mobile-app-content">
+      <div className="mobile-app-content" ref={contentRef}>
         <AppComponent />
       </div>
     </motion.div>

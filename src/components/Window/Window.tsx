@@ -20,9 +20,10 @@ export default function Window({ app }: Props) {
         <motion.div
           key={app.id}
           style={{ position: 'fixed', zIndex: win.zIndex, top: 0, left: 0, width: 0, height: 0 }}
-          initial={{ opacity: 0, scale: 0.92 }}
-          animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0, scale: 0.92 }}
+          // Fade only: scaling here makes react-rnd measure its bounds offset wrong
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
           transition={{ duration: 0.18, ease: 'easeOut' }}
         >
           <Rnd
@@ -44,21 +45,24 @@ export default function Window({ app }: Props) {
               style={{ width: '100%', height: '100%' }}
             >
               <div className="window-titlebar">
-                <div className="traffic-lights">
+                <div className="window-btns">
                   <button
-                    className="traffic-light traffic-light--close"
+                    className="window-btn window-btn--close"
                     onClick={() => closeWindow(app.id)}
                     title="Close"
+                    aria-label={`Close ${app.title}`}
                   />
                   <button
-                    className="traffic-light traffic-light--minimize"
+                    className="window-btn window-btn--minimize"
                     onClick={() => minimizeWindow(app.id)}
                     title="Minimize"
+                    aria-label={`Minimize ${app.title}`}
                   />
                   <button
-                    className="traffic-light traffic-light--maximize"
+                    className="window-btn window-btn--maximize"
                     onClick={() => maximizeWindow(app.id, window.innerWidth, window.innerHeight)}
                     title="Maximize"
+                    aria-label={`Maximize ${app.title}`}
                   />
                 </div>
                 <span className="window-title">{app.title}</span>

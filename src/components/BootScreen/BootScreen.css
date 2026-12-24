@@ -1,39 +1,13 @@
 .boot-screen {
   position: fixed;
   inset: 0;
-  background: #000;
+  z-index: 9999;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 48px;
-  z-index: 9999;
+  background: var(--paper);
 }
-
-.boot-logo {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.boot-apple {
-  width: 80px;
-  height: 80px;
-  fill: #00ffff;
-  image-rendering: pixelated;
-}
-
-.boot-progress-track {
-  width: 200px;
-  height: 4px;
-  background: rgba(0, 255, 255, 0.15);
-  border: 1px solid rgba(0, 255, 255, 0.3);
-  overflow: hidden;
-}
-
-.boot-progress-bar {
-  height: 100%;
-  background: #00ffff;
-  transition: width 0.05s linear;
-  box-shadow: 0 0 8px #00ffff;
-}
+.boot-name { margin: 20px 0 24px; font-family: var(--font-pixel); font-size: 40px; font-weight: 600; line-height: 1; }
+.boot-progress-track { width: 220px; height: 16px; background: var(--paper-shade); box-shadow: var(--notched); }
+.boot-progress-bar { height: 100%; background: #76ad4a; box-shadow: inset 0 4px 0 #9ccb68, inset 0 -4px 0 #568c3a; }

@@ -1,52 +1,24 @@
 .menubar {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
+  inset: 0 0 auto;
   height: var(--menubar-height);
-  background: #080816;
-  border-bottom: 2px solid rgba(0, 255, 255, 0.2);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 12px;
   z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 14px 3px;
+  font-family: var(--font-pixel);
+  font-size: 16px;
+  font-weight: 500;
+  background: var(--paper);
+  border-bottom: 3px solid var(--outline);
+  box-shadow: inset 0 -3px 0 var(--wood);
   user-select: none;
+  white-space: nowrap;
 }
-
-.menubar-left {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.menubar-logo {
-  font-size: 8px;
-  margin-right: 8px;
-  cursor: default;
-  color: var(--pixel-cyan);
-}
-
-.menubar-item {
-  font-size: 8px;
-  font-weight: 400;
-  color: var(--pixel-cyan);
-  padding: 2px 8px;
-  cursor: default;
-  letter-spacing: 0.5px;
-}
-
-.menubar-item:hover {
-  background: rgba(0, 255, 255, 0.15);
-}
-
-.menubar-right {
-  display: flex;
-  align-items: center;
-}
-
-.menubar-clock {
-  font-size: 8px;
-  color: var(--pixel-cyan);
-  letter-spacing: 0.5px;
-}
+.menubar-logo { display: flex; align-items: center; gap: 6px; font-size: 18px; font-weight: 600; }
+.menubar-nav { display: flex; height: 100%; }
+.menubar-nav button { padding: 0 10px; }
+.menubar-nav button:hover { background: var(--gold); }
+.menubar-clock { margin-left: auto; color: var(--ink-soft); }
+.menubar-clock b { margin-left: 12px; font-weight: 600; color: var(--ink); }

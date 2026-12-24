@@ -1,4 +1,5 @@
 import { APPS } from '../../config/apps';
+import PixelIcon from '../PixelIcon/PixelIcon';
 import './MobileHomeScreen.css';
 
 interface Props {
@@ -7,7 +8,11 @@ interface Props {
 
 export default function MobileHomeScreen({ onOpenApp }: Props) {
   return (
-    <div className="mobile-home">
+    <main className="mobile-home">
+      <button className="nameplate nameplate--mobile" onClick={() => onOpenApp('about')}>
+        <strong>Mingda Xie</strong>
+        <span>Backend developer</span>
+      </button>
       <div className="mobile-icon-grid">
         {APPS.map(app => (
           <button
@@ -19,19 +24,11 @@ export default function MobileHomeScreen({ onOpenApp }: Props) {
                 : onOpenApp(app.id)
             }
           >
-            <div
-              className="mobile-icon-img"
-              style={{ background: app.iconGradient }}
-            >
-              {app.iconImage
-                ? <img src={app.iconImage} alt={app.title} className="mobile-icon-custom" />
-                : <span className="mobile-icon-emoji">{app.emoji}</span>
-              }
-            </div>
+            <span className="mobile-icon-slot"><PixelIcon name={app.icon} size={48} /></span>
             <span className="mobile-icon-label">{app.title}</span>
           </button>
         ))}
       </div>
-    </div>
+    </main>
   );
 }

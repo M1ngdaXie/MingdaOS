@@ -30,14 +30,11 @@ export default function Desktop() {
     setWallpaper(next);
   }, [state.wallpaper, setWallpaper]);
 
-  const handleAboutThisMac = useCallback(() => {
+  const handleAbout = useCallback(() => {
     openWindow('about');
   }, [openWindow]);
 
-  const wallpaperStyle = {
-    background: WALLPAPERS[state.wallpaper],
-    backgroundSize: WALLPAPERS[state.wallpaper].startsWith('url(') ? 'cover' : undefined,
-  };
+  const wallpaperStyle = { backgroundImage: `url(${WALLPAPERS[state.wallpaper]})` };
 
   if (isMobile) {
     return (
@@ -60,7 +57,12 @@ export default function Desktop() {
       onContextMenu={handleContextMenu}
       onClick={() => setCtxMenu(null)}
     >
-      <MenuBar />
+      <MenuBar onChangeWallpaper={handleChangeWallpaper} />
+
+      <button className="nameplate" onClick={handleAbout}>
+        <strong>Mingda Xie</strong>
+        <span>Backend developer</span>
+      </button>
 
       <div className="desktop-icons">
         {APPS.map(app => (
@@ -96,7 +98,7 @@ export default function Desktop() {
           y={ctxMenu.y}
           onClose={() => setCtxMenu(null)}
           onChangeWallpaper={handleChangeWallpaper}
-          onAboutThisMac={handleAboutThisMac}
+          onAbout={handleAbout}
         />
       )}
     </div>

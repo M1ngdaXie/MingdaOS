@@ -72,7 +72,7 @@ const COMMANDS: Record<string, string[]> = {
   neofetch: [
     '        .          mingda@doitou-sv',
     '       .:.         ----------------',
-    '      .:!:.        OS: MingdaOS 1.0',
+    '      .:!:.        OS: MingdaOS 1.1',
     '     .:!!!:.       Host: Vultr VPS',
     '    .::!!!::.      Kernel: Ubuntu 24.04',
     '   .:::!!!:::.     RAM: 4GB',
@@ -154,8 +154,8 @@ export default function Terminal() {
       style={{
         fontFamily: 'var(--font-mono)',
         fontSize: 13,
-        color: '#e2e8f0',
-        background: 'transparent',
+        color: '#f3dfb6',
+        background: '#2a1a14',
         padding: '12px 16px',
         height: '100%',
         display: 'flex',
@@ -167,7 +167,7 @@ export default function Terminal() {
       <div style={{ flex: 1, overflowY: 'auto' }}>
         {lines.map((line) => (
           <div key={line.key} style={{
-            color: line.type === 'input' ? '#00ffff' : '#e2e8f0',
+            color: line.type === 'input' ? '#edb93f' : '#f3dfb6',
             whiteSpace: 'pre',
             lineHeight: 1.6,
           }}>
@@ -177,7 +177,7 @@ export default function Terminal() {
         <div ref={bottomRef} />
       </div>
       <div style={{ display: 'flex', alignItems: 'center', marginTop: 4 }}>
-        <span style={{ color: '#00ffff', whiteSpace: 'nowrap' }}>{PROMPT}</span>
+        <span style={{ color: '#edb93f', whiteSpace: 'nowrap' }}>{PROMPT}</span>
         <input
           ref={inputRef}
           value={input}
@@ -188,11 +188,12 @@ export default function Terminal() {
             background: 'transparent',
             border: 'none',
             outline: 'none',
-            color: '#e2e8f0',
+            color: '#f3dfb6',
             fontFamily: 'var(--font-mono)',
             fontSize: 13,
-            caretColor: '#00ffff',
+            caretColor: '#edb93f',
           }}
+          aria-label="Terminal input"
           spellCheck={false}
           autoComplete="off"
         />

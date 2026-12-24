@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import PixelIcon from '../PixelIcon/PixelIcon';
 import './ContextMenu.css';
 
 interface Props {
@@ -6,10 +7,10 @@ interface Props {
   y: number;
   onClose: () => void;
   onChangeWallpaper: () => void;
-  onAboutThisMac: () => void;
+  onAbout: () => void;
 }
 
-export default function ContextMenu({ x, y, onClose, onChangeWallpaper, onAboutThisMac }: Props) {
+export default function ContextMenu({ x, y, onClose, onChangeWallpaper, onAbout }: Props) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -22,17 +23,12 @@ export default function ContextMenu({ x, y, onClose, onChangeWallpaper, onAboutT
 
   return (
     <div ref={ref} className="context-menu" style={{ left: x, top: y }}>
-      <div className="context-menu-item" onClick={onClose}>
-        <span>📁</span> New Folder
-      </div>
-      <div className="context-menu-separator" />
-      <div className="context-menu-item" onClick={() => { onChangeWallpaper(); onClose(); }}>
-        <span>🖼️</span> Change Wallpaper
-      </div>
-      <div className="context-menu-separator" />
-      <div className="context-menu-item" onClick={() => { onAboutThisMac(); onClose(); }}>
-        <span>🍎</span> About This Mac
-      </div>
+      <button onClick={() => { onChangeWallpaper(); onClose(); }}>
+        <PixelIcon name="picture" size={24} /> Change wallpaper
+      </button>
+      <button onClick={() => { onAbout(); onClose(); }}>
+        <PixelIcon name="about" size={24} /> About Mingda
+      </button>
     </div>
   );
 }
