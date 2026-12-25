@@ -1,6 +1,8 @@
+import type React from 'react';
 import { useRef } from 'react';
 import { motion } from 'framer-motion';
 import { APPS } from '../../config/apps';
+import { ACCENTS } from '../PixelIcon/icons';
 import './MobileAppView.css';
 
 interface Props {
@@ -20,6 +22,7 @@ export default function MobileAppView({ appId, onBack }: Props) {
   return (
     <motion.div
       className="mobile-app-view"
+      style={{ '--accent': ACCENTS[app.icon] } as React.CSSProperties}
       initial={{ x: '100%' }}
       animate={{ x: 0 }}
       exit={{ x: '100%' }}

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useOS } from '../../context/WindowContext';
+import { useOS } from '../../context/useOS';
 import { APPS } from '../../config/apps';
 import PixelIcon from '../PixelIcon/PixelIcon';
 import './MenuBar.css';

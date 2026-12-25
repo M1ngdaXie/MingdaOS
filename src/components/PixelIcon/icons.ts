@@ -1,12 +1,21 @@
-// 16x16 pixel maps. Each character is a key into PALETTE; '.' is transparent.
-export const PALETTE: Record<string, string> = {
-  k: '#3b2117', w: '#fff8e3', c: '#f0d9a4', o: '#b87440', O: '#7c4526',
-  y: '#edb93f', Y: '#b97d22', r: '#c9503f', R: '#8e2f2e', g: '#76ad4a',
-  G: '#43733a', b: '#62abc2', B: '#2f6683', s: '#f3c596', S: '#d79a6c',
-  n: '#a59a8a', N: '#6b625a', d: '#2a1a14', p: '#e98f83',
-};
+// Tones used by the pixel maps below
+export const INK = '#111111';
+export const PAPER = '#fffdf6';
 
+// Every map is drawn in three tones: ink, paper, and the icon's own accent.
+// Some characters dither the accent with ink to make a darker shade.
+export const INK_KEYS = 'kd';
+export const PAPER_KEYS = 'wcsS';
+export const SHADE_KEYS = 'ORGN';
+
+// 16x16 pixel maps; '.' is transparent and any other character is plain accent.
 export const ICONS = {
+  disk: [
+    '................', '................', '.kkkkkkkkkkkkkk.', '.kwwwwwwwwwwwwk.',
+    '.kwwwwwwwwwwwwk.', '.kwwyyyyyyyywwk.', '.kwwykkkkkkywwk.', '.kwwyyyyyyyywwk.',
+    '.kwwwwwwwwwwwwk.', '.kwwwwwwwwwyywk.', '.kwwwwwwwwwyywk.', '.kkkkkkkkkkkkkk.',
+    '..kk........kk..', '................', '................', '................',
+  ],
   about: [
     '................', '....kkkkkkkk....', '...kddddddddk...', '..kddddddddddk..',
     '..kddddddddddk..', '..kddssdddssdk..', '..kdssssssssdk..', '..kssksssskssk..',
@@ -88,3 +97,11 @@ export const ICONS = {
 } satisfies Record<string, string[]>;
 
 export type IconName = keyof typeof ICONS;
+
+/** One colour per app, shared by its icon and its title bar. */
+export const ACCENTS: Record<IconName, string> = {
+  disk: '#4aa8ff', about: '#ff8fb3', projects: '#ffc92e', terminal: '#5fd068',
+  links: '#4aa8ff', alfred: '#b48cff', chengyu: '#ff6a5a', poker: '#ff9838',
+  trash: '#b9c0c7', treehole: '#7ccb3f', collab: '#8fb8ff',
+  sprout: '#7ccb3f', seed: '#ffc92e', picture: '#4aa8ff',
+};

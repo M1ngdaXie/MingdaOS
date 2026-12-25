@@ -6,19 +6,17 @@
   display: flex;
   align-items: center;
   gap: 16px;
-  padding: 0 14px 3px;
+  padding: 0 14px;
   font-family: var(--font-pixel);
-  font-size: 16px;
-  font-weight: 500;
+  font-size: 17px;
   background: var(--paper);
-  border-bottom: 3px solid var(--outline);
-  box-shadow: inset 0 -3px 0 var(--wood);
+  border-bottom: 2px solid;
   user-select: none;
   white-space: nowrap;
 }
-.menubar-logo { display: flex; align-items: center; gap: 6px; font-size: 18px; font-weight: 600; }
+.menubar-logo { display: flex; align-items: center; gap: 8px; font-weight: 600; }
 .menubar-nav { display: flex; height: 100%; }
-.menubar-nav button { padding: 0 10px; }
-.menubar-nav button:hover { background: var(--gold); }
-.menubar-clock { margin-left: auto; color: var(--ink-soft); }
-.menubar-clock b { margin-left: 12px; font-weight: 600; color: var(--ink); }
+.menubar-nav button { padding: 0 11px; }
+.menubar-nav button:hover, .menubar-nav button:focus-visible { background: var(--ink); color: var(--paper); outline: none; }
+.menubar-clock { margin-left: auto; }
+.menubar-clock b { margin-left: 14px; font-weight: 600; }

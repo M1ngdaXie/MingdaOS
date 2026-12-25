@@ -1,4 +1,5 @@
 import type { AppConfig } from '../types';
+import Disk from '../components/Disk/Disk';
 import AboutMe from '../apps/AboutMe';
 import Projects from '../apps/Projects';
 import Terminal from '../apps/Terminal';
@@ -12,34 +13,43 @@ import { withVersion } from './version';
 
 export const APPS: AppConfig[] = [
   {
+    id: 'disk',
+    title: 'MingdaOS',
+    icon: 'disk',
+    onDesktop: true,
+    openAtStart: true,
+    defaultSize: { width: 580, height: 480 },
+    defaultPosition: { x: 48, y: 72 },
+    component: Disk,
+  },
+  {
     id: 'about',
     title: 'About Me',
     icon: 'about',
+    openAtStart: true,
     pinned: true,
-    defaultSize: { width: 580, height: 520 },
-    defaultPosition: { x: 120, y: 80 },
+    defaultSize: { width: 520, height: 500 },
+    defaultPosition: { x: 700, y: 96 },
     component: AboutMe,
-    desktopPosition: { col: 0, row: 0 },
   },
   {
     id: 'projects',
     title: 'Projects',
     icon: 'projects',
     pinned: true,
-    defaultSize: { width: 660, height: 500 },
-    defaultPosition: { x: 160, y: 100 },
+    defaultSize: { width: 660, height: 520 },
+    defaultPosition: { x: 420, y: 220 },
     component: Projects,
-    desktopPosition: { col: 1, row: 0 },
   },
   {
     id: 'terminal',
     title: 'Terminal',
     icon: 'terminal',
+    onDesktop: true,
     pinned: true,
     defaultSize: { width: 640, height: 420 },
     defaultPosition: { x: 200, y: 120 },
     component: Terminal,
-    desktopPosition: { col: 0, row: 1 },
   },
   {
     id: 'links',
@@ -49,7 +59,6 @@ export const APPS: AppConfig[] = [
     defaultSize: { width: 420, height: 430 },
     defaultPosition: { x: 240, y: 140 },
     component: Links,
-    desktopPosition: { col: 1, row: 1 },
   },
   {
     id: 'alfred',
@@ -58,7 +67,6 @@ export const APPS: AppConfig[] = [
     defaultSize: { width: 520, height: 380 },
     defaultPosition: { x: 280, y: 160 },
     component: Alfred,
-    desktopPosition: { col: 0, row: 2 },
   },
   {
     id: 'chengyu',
@@ -67,7 +75,6 @@ export const APPS: AppConfig[] = [
     defaultSize: { width: 480, height: 470 },
     defaultPosition: { x: 320, y: 180 },
     component: Chengyu,
-    desktopPosition: { col: 1, row: 2 },
   },
   {
     id: 'poker',
@@ -76,25 +83,24 @@ export const APPS: AppConfig[] = [
     defaultSize: { width: 500, height: 400 },
     defaultPosition: { x: 360, y: 200 },
     component: Poker,
-    desktopPosition: { col: 0, row: 3 },
   },
   {
     id: 'trash',
     title: 'Trash',
     icon: 'trash',
+    onDesktop: true,
     defaultSize: { width: 380, height: 300 },
     defaultPosition: { x: 400, y: 220 },
     component: Trash,
-    desktopPosition: { col: 1, row: 3 },
   },
   {
     id: 'collab',
     title: 'Collab',
     icon: 'collab',
+    onDesktop: true,
     defaultSize: { width: 400, height: 360 },
     defaultPosition: { x: 0, y: 0 },
     component: Links,
-    desktopPosition: { col: 0, row: 4 },
     externalUrl: 'https://collab.m1ngdaxie.com/',
   },
   {
@@ -104,21 +110,18 @@ export const APPS: AppConfig[] = [
     defaultSize: { width: 680, height: 520 },
     defaultPosition: { x: 180, y: 100 },
     component: Treehole,
-    desktopPosition: { col: 1, row: 4 },
   },
 ];
 
-export const WALLPAPERS = [
-  '/wallpaper-farm-day.png',
-  '/wallpaper-farm-sunset.png',
-  '/wallpaper-farm-night.png',
-  '/wallpaper-farm-snow.png',
-  '/wallpaper-city.png',
-].map(withVersion);
+const checker = (a: string, b: string) =>
+  `conic-gradient(${a} 25%, ${b} 0 50%, ${a} 0 75%, ${b} 0) 0 0 / 8px 8px`;
 
-/** Index of the wallpaper that matches the visitor's local time of day. */
-export function wallpaperForHour(hour: number): number {
-  if (hour >= 6 && hour < 17) return 0;
-  if (hour >= 17 && hour < 20) return 1;
-  return 2;
-}
+/** CSS `background` values. */
+export const WALLPAPERS = [
+  checker('#35b5a2', '#a5e3d3'),
+  checker('#ff7a5c', '#ffd9cc'),
+  checker('#ff7ab8', '#ffe45c'),
+  checker('#5a8dff', '#c6d8ff'),
+  checker('#111111', '#ffffff'),
+  `url(${withVersion('/wallpaper-city.png')}) center / cover`,
+];

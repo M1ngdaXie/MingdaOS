@@ -2,71 +2,65 @@
   display: flex;
   flex-direction: column;
   background: var(--paper);
-  border: 5px solid var(--wood);
-  border-top: 0;
-  box-shadow: var(--notched), 0 10px 0 rgba(59, 33, 23, .28);
+  border: 2px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--ink);
 }
 
 .window-titlebar {
   flex-shrink: 0;
-  height: var(--titlebar-height);
-  margin: 0 -5px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
   padding: 0 10px;
+  cursor: move;
+  user-select: none;
+  background: var(--accent);
+  border-bottom: 2px solid;
+}
+/* Classic pinstripes on both sides of the title */
+.window-title {
+  flex: 1;
+  min-width: 0;
   display: flex;
   align-items: center;
   gap: 12px;
-  cursor: move;
-  user-select: none;
-  background: var(--wood);
-  box-shadow: var(--bevel);
-}
-
-.window-title {
   font-family: var(--font-pixel);
   font-size: 19px;
   font-weight: 600;
-  color: var(--ink);
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+}
+.window-title::before, .window-title::after {
+  content: '';
+  flex: 1;
+  height: 18px;
+  background: repeating-linear-gradient(var(--ink) 0 2px, transparent 2px 4px);
 }
 
-.window-btns { order: 1; margin-left: auto; display: flex; gap: 8px; }
 .window-btn {
   position: relative;
-  width: 22px;
-  height: 22px;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
   background: var(--paper);
-  box-shadow: 0 0 0 2px var(--outline), inset -2px -2px 0 var(--paper-shade);
+  border: 2px solid;
 }
-.window-btn::before, .window-btn--maximize::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  margin: auto;
-  width: 10px;
-  height: 2px;
-  background: var(--ink);
-}
-.window-btn--maximize::before { height: 10px; background: none; border: 2px solid var(--ink); }
-.window-btn--maximize::after { display: none; }
-.window-btn--minimize::before { top: 8px; }
-.window-btn--close { order: 3; background: #d9604f; box-shadow: 0 0 0 2px var(--outline), inset -2px -2px 0 var(--berry); }
-.window-btn--close::before, .window-btn--close::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  margin: auto;
-  width: 12px;
-  height: 2px;
-  background: var(--paper-light);
-  transform: rotate(45deg);
-}
-.window-btn--close::after { transform: rotate(-45deg); }
-.window-btn:hover { filter: brightness(1.1); }
-.window-btn:active { transform: translateY(1px); }
+.window-btn::after { content: ''; position: absolute; inset: 0; margin: auto; }
+.window-btn--close:hover::after { width: 8px; height: 8px; background: var(--ink); }
+.window-btn--minimize::after { width: 10px; height: 2px; background: var(--ink); }
+.window-btn--maximize::after { width: 10px; height: 10px; border: 2px solid; }
+.window-btn:hover { background: #fff; box-shadow: 0 0 0 2px var(--ink); }
+.window-btn:active { background: var(--ink); }
 
-.window--unfocused { border-color: #a08a6c; }
-.window--unfocused .window-titlebar { background: #a08a6c; box-shadow: inset 0 3px 0 #b8a386, inset 0 -3px 0 #7d694f; }
+.window--unfocused .window-titlebar { background: var(--paper); }
+.window--unfocused .window-title::before, .window--unfocused .window-title::after { visibility: hidden; }
 
 .window-content { flex: 1; min-height: 0; overflow: auto; }
+
+/* Dithered scrollbars where the browser allows styling them */
+.window-content::-webkit-scrollbar { width: 20px; height: 20px; }
+.window-content::-webkit-scrollbar-track {
+  background: conic-gradient(var(--ink) 25%, var(--paper) 0) 0 0 / 4px 4px;
+  border-left: 2px solid var(--ink);
+}
+.window-content::-webkit-scrollbar-thumb { background: var(--accent); border: 2px solid var(--ink); border-right: 0; }

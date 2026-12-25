@@ -17,12 +17,14 @@ export interface AppConfig {
   id: string;
   title: string;
   icon: IconName;
-  /** Always shown in the dock; other apps appear there only while open. */
+  /** Listed in the menu bar. */
   pinned?: boolean;
+  /** Also shown as an icon on the desktop itself. */
+  onDesktop?: boolean;
+  openAtStart?: boolean;
   defaultSize: { width: number; height: number };
   defaultPosition: { x: number; y: number };
   component: ComponentType;
-  desktopPosition: { col: number; row: number };
   externalUrl?: string;
 }
 

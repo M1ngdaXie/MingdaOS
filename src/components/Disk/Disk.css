@@ -1,0 +1,13 @@
+.disk { min-height: 100%; }
+.disk-info {
+  position: sticky;
+  top: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 16px 5px;
+  font-family: var(--font-pixel);
+  font-size: 16px;
+  background: var(--paper);
+  border-bottom: 2px solid;
+}
+.disk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 14px 0; padding: 16px 12px; justify-items: center; }

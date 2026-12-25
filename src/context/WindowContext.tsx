@@ -1,32 +1,44 @@
-import React, { createContext, useContext, useReducer, useCallback } from 'react';
-import type { OSState, OSAction, WindowState } from '../types';
-import { APPS, wallpaperForHour } from '../config/apps';
-import { MENUBAR_HEIGHT, DOCK_HEIGHT } from '../config/layout';
+import React, { useReducer, useCallback } from 'react';
+import type { AppConfig, OSState, OSAction, WindowState } from '../types';
+import { APPS } from '../config/apps';
+import { WindowContext } from './useOS';
+import { MENUBAR_HEIGHT, TASKBAR_HEIGHT } from '../config/layout';
 
-function initWindows(): Record<string, WindowState> {
-  const map: Record<string, WindowState> = {};
-  for (const app of APPS) {
-    map[app.id] = {
-      id: app.id,
-      isOpen: false,
-      isMinimized: false,
-      isMaximized: false,
-      zIndex: 1,
-      position: { ...app.defaultPosition },
-      size: { ...app.defaultSize },
-      prevPosition: { ...app.defaultPosition },
-      prevSize: { ...app.defaultSize },
-    };
-  }
-  return map;
+/** Shrinks and shifts a window's default frame so it fits the current screen. */
+function fitToScreen({ defaultPosition: pos, defaultSize: size }: AppConfig) {
+  const bottom = window.innerHeight - TASKBAR_HEIGHT - 12;
+  const width = Math.min(size.width, window.innerWidth - 24);
+  const height = Math.min(size.height, bottom - MENUBAR_HEIGHT - 12);
+  return {
+    size: { width, height },
+    position: {
+      x: Math.max(12, Math.min(pos.x, window.innerWidth - width - 12)),
+      y: Math.max(MENUBAR_HEIGHT + 12, Math.min(pos.y, bottom - height)),
+    },
+  };
 }
 
-const initialState: OSState = {
-  windows: initWindows(),
-  topZ: 10,
-  wallpaper: wallpaperForHour(new Date().getHours()),
-  activeAppId: null,
-};
+const BASE_Z = 10;
+
+function initState(): OSState {
+  const windows: Record<string, WindowState> = {};
+  let topZ = BASE_Z;
+  for (const app of APPS) {
+    const { position, size } = fitToScreen(app);
+    windows[app.id] = {
+      id: app.id,
+      isOpen: !!app.openAtStart,
+      isMinimized: false,
+      isMaximized: false,
+      zIndex: app.openAtStart ? ++topZ : 1,
+      position,
+      size,
+      prevPosition: position,
+      prevSize: size,
+    };
+  }
+  return { windows, topZ, wallpaper: 0, activeAppId: null };
+}
 
 function reducer(state: OSState, action: OSAction): OSState {
   switch (action.type) {
@@ -103,7 +115,7 @@ function reducer(state: OSState, action: OSAction): OSState {
             prevSize: { ...win.size },
             position: { x: 0, y: MENUBAR_HEIGHT },
             // viewport dims passed in from caller — keeps reducer pure
-            size: { width: action.viewportWidth, height: action.viewportHeight - MENUBAR_HEIGHT - DOCK_HEIGHT },
+            size: { width: action.viewportWidth, height: action.viewportHeight - MENUBAR_HEIGHT - TASKBAR_HEIGHT },
           },
         },
       };
@@ -154,24 +166,8 @@ function reducer(state: OSState, action: OSAction): OSState {
   }
 }
 
-interface WindowContextType {
-  state: OSState;
-  openWindow: (id: string) => void;
-  closeWindow: (id: string) => void;
-  minimizeWindow: (id: string) => void;
-  maximizeWindow: (id: string, viewportWidth: number, viewportHeight: number) => void;
-  focusWindow: (id: string) => void;
-  moveWindow: (id: string, x: number, y: number) => void;
-  resizeWindow: (id: string, width: number, height: number) => void;
-  setWallpaper: (index: number) => void;
-  openMobileApp: (id: string) => void;
-  closeMobileApp: () => void;
-}
-
-const WindowContext = createContext<WindowContextType | null>(null);
-
 export function WindowProvider({ children }: { children: React.ReactNode }) {
-  const [state, dispatch] = useReducer(reducer, initialState);
+  const [state, dispatch] = useReducer(reducer, undefined, initState);
 
   const openWindow = useCallback((id: string) => dispatch({ type: 'OPEN', id }), []);
   const closeWindow = useCallback((id: string) => dispatch({ type: 'CLOSE', id }), []);
@@ -189,10 +185,4 @@ export function WindowProvider({ children }: { children: React.ReactNode }) {
       {children}
     </WindowContext.Provider>
   );
-}
-
-export function useOS() {
-  const ctx = useContext(WindowContext);
-  if (!ctx) throw new Error('useOS must be used within WindowProvider');
-  return ctx;
 }

@@ -1,55 +1,10 @@
-.desktop {
-  position: fixed;
-  inset: 0;
-  overflow: hidden;
-  background-position: center bottom;
-  background-size: cover;
-  image-rendering: pixelated;
-}
-
-/* Scale the 480x270 art by whole numbers so every pixel is the same size */
-@supports (width: round(up, 10px, 3px)) {
-  .desktop { background-size: round(up, max(100vw, 177.78vh), 480px) auto; }
-}
+.desktop { position: fixed; inset: 0; overflow: hidden; }
 
 .desktop-icons {
   position: absolute;
-  top: calc(var(--menubar-height) + 20px);
-  right: 20px;
+  top: calc(var(--menubar-height) + 24px);
+  right: 16px;
   display: grid;
-  grid-template-columns: repeat(2, 92px);
-  gap: 8px;
+  gap: 12px;
 }
-
-/* Wooden signpost planted on the farm */
-.nameplate {
-  position: absolute;
-  left: 48px;
-  bottom: 72px;
-  padding: 12px 24px 14px;
-  text-align: left;
-  color: var(--paper-light);
-  background: var(--wood-dark);
-  box-shadow: var(--notched), inset 0 4px 0 var(--wood), inset 0 -4px 0 #5b3020;
-}
-.nameplate::after {
-  content: '';
-  position: absolute;
-  top: calc(100% + 3px);
-  left: calc(50% - 8px);
-  width: 16px;
-  height: 44px;
-  background: var(--wood-dark);
-  box-shadow: inset 4px 0 0 var(--wood), -3px 0 0 var(--outline), 3px 0 0 var(--outline), 0 3px 0 var(--outline);
-}
-.nameplate strong { display: block; font-family: var(--font-pixel); font-size: 32px; font-weight: 600; line-height: 1.15; }
-.nameplate span { font-size: 16px; font-weight: 600; color: #f3d9ab; }
-.nameplate:hover { background: #8f5230; }
-
-.nameplate--mobile { position: relative; left: auto; bottom: auto; display: block; margin: 28px auto 48px; text-align: center; }
-.nameplate--mobile::after { height: 28px; }
-
-@media (max-width: 1000px), (max-height: 600px) {
-  .nameplate:not(.nameplate--mobile) { left: 20px; bottom: 112px; }
-  .nameplate:not(.nameplate--mobile)::after { height: 20px; }
-}
+.desktop-icons .desktop-icon-label { background: var(--paper); }

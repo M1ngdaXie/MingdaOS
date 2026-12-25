@@ -1,7 +1,9 @@
+import type React from 'react';
 import { Rnd } from 'react-rnd';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useOS } from '../../context/WindowContext';
+import { useOS } from '../../context/useOS';
 import type { AppConfig } from '../../types';
+import { ACCENTS } from '../PixelIcon/icons';
 import './Window.css';
 
 interface Props {
@@ -11,7 +13,7 @@ interface Props {
 export default function Window({ app }: Props) {
   const { state, closeWindow, minimizeWindow, maximizeWindow, focusWindow, moveWindow, resizeWindow } = useOS();
   const win = state.windows[app.id];
-  const isFocused = win.zIndex === state.topZ;
+  const isFocused = !Object.values(state.windows).some(w => w.isOpen && !w.isMinimized && w.zIndex > win.zIndex);
   const isVisible = win.isOpen && !win.isMinimized;
 
   return (
@@ -42,30 +44,28 @@ export default function Window({ app }: Props) {
           >
             <div
               className={`window ${isFocused ? 'window--focused' : 'window--unfocused'}`}
-              style={{ width: '100%', height: '100%' }}
+              style={{ width: '100%', height: '100%', '--accent': ACCENTS[app.icon] } as React.CSSProperties}
             >
               <div className="window-titlebar">
-                <div className="window-btns">
-                  <button
-                    className="window-btn window-btn--close"
-                    onClick={() => closeWindow(app.id)}
-                    title="Close"
-                    aria-label={`Close ${app.title}`}
-                  />
-                  <button
-                    className="window-btn window-btn--minimize"
-                    onClick={() => minimizeWindow(app.id)}
-                    title="Minimize"
-                    aria-label={`Minimize ${app.title}`}
-                  />
-                  <button
-                    className="window-btn window-btn--maximize"
-                    onClick={() => maximizeWindow(app.id, window.innerWidth, window.innerHeight)}
-                    title="Maximize"
-                    aria-label={`Maximize ${app.title}`}
-                  />
-                </div>
+                <button
+                  className="window-btn window-btn--close"
+                  onClick={() => closeWindow(app.id)}
+                  title="Close"
+                  aria-label={`Close ${app.title}`}
+                />
                 <span className="window-title">{app.title}</span>
+                <button
+                  className="window-btn window-btn--minimize"
+                  onClick={() => minimizeWindow(app.id)}
+                  title="Minimize"
+                  aria-label={`Minimize ${app.title}`}
+                />
+                <button
+                  className="window-btn window-btn--maximize"
+                  onClick={() => maximizeWindow(app.id, window.innerWidth, window.innerHeight)}
+                  title="Maximize"
+                  aria-label={`Maximize ${app.title}`}
+                />
               </div>
               <div className="window-content">
                 <app.component />

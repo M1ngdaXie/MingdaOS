@@ -1,23 +1,23 @@
-import { ICONS, PALETTE, type IconName } from './icons';
+import { ACCENTS, ICONS, INK, INK_KEYS, PAPER, PAPER_KEYS, SHADE_KEYS, type IconName } from './icons';
 
 interface Props {
   name: IconName;
   size?: number;
-  className?: string;
+}
+
+function tone(key: string, x: number, y: number, accent: string) {
+  if (INK_KEYS.includes(key)) return INK;
+  if (PAPER_KEYS.includes(key)) return PAPER;
+  return SHADE_KEYS.includes(key) && (x + y) % 2 ? INK : accent;
 }
 
 /** Decorative pixel art; sizes that are multiples of 16 stay perfectly crisp. */
-export default function PixelIcon({ name, size = 48, className }: Props) {
-  const rects = ICONS[name].flatMap((row, y) => {
-    // Merge horizontal runs of the same colour into one rect
-    const runs = [...row.matchAll(/([^.])\1*/g)];
-    return runs.map(run => (
-      <rect key={`${run.index}-${y}`} x={run.index} y={y} width={run[0].length} height={1} fill={PALETTE[run[1]]} />
-    ));
-  });
+export default function PixelIcon({ name, size = 48 }: Props) {
   return (
-    <svg className={className} width={size} height={size} viewBox="0 0 16 16" shapeRendering="crispEdges" aria-hidden="true">
-      {rects}
+    <svg width={size} height={size} viewBox="0 0 16 16" shapeRendering="crispEdges" aria-hidden="true">
+      {ICONS[name].flatMap((row, y) => [...row].map((key, x) => key !== '.' && (
+        <rect key={`${x}-${y}`} x={x} y={y} width={1} height={1} fill={tone(key, x, y, ACCENTS[name])} />
+      )))}
     </svg>
   );
 }

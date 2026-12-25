@@ -2,18 +2,18 @@
   position: fixed;
   z-index: 9000;
   min-width: 210px;
-  padding: 4px;
   background: var(--paper);
-  box-shadow: var(--notched), 0 9px 0 rgba(59, 33, 23, .28);
+  border: 2px solid;
+  box-shadow: 4px 4px 0 var(--ink);
 }
 .context-menu button {
   width: 100%;
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 7px 10px;
+  padding: 7px 12px;
   font-family: var(--font-pixel);
-  font-size: 16px;
+  font-size: 17px;
   text-align: left;
 }
-.context-menu button:hover { background: var(--gold); }
+.context-menu button:hover { background: var(--ink); color: var(--paper); }

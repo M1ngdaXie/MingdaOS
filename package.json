@@ -1,7 +1,7 @@
 {
   "name": "mingda-os",
   "private": true,
-  "version": "1.1.0",
+  "version": "1.2.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -10,8 +10,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@fontsource-variable/nunito": "^5.3.1",
     "@fontsource/fira-code": "^5.3.1",
+    "@fontsource/ibm-plex-sans": "^5.3.1",
     "@fontsource/pixelify-sans": "^5.3.1",
     "framer-motion": "^12.38.0",
     "react": "^19.2.4",

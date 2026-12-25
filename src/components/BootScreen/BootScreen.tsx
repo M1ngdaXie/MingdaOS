@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import PixelIcon from '../PixelIcon/PixelIcon';
+import { WALLPAPERS } from '../../config/apps';
 import './BootScreen.css';
 
 interface Props {
@@ -36,14 +37,19 @@ export default function BootScreen({ onComplete }: Props) {
       {visible && (
         <motion.div
           className="boot-screen"
+          style={{ background: WALLPAPERS[0] }}
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.5 }}
         >
-          <PixelIcon name={progress < 35 ? 'seed' : progress < 75 ? 'sprout' : 'treehole'} size={128} />
-          <h1 className="boot-name">MingdaOS</h1>
-          <div className="boot-progress-track">
-            <div className="boot-progress-bar" style={{ width: `${progress}%` }} />
+          <div className="boot-dialog">
+            <PixelIcon name={progress < 35 ? 'seed' : progress < 75 ? 'sprout' : 'treehole'} size={96} />
+            <div>
+              <h1>Welcome to MingdaOS</h1>
+              <div className="boot-progress-track">
+                <div className="boot-progress-bar" style={{ width: `${progress}%` }} />
+              </div>
+            </div>
           </div>
         </motion.div>
       )}

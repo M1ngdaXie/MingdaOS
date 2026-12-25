@@ -2,30 +2,18 @@
 
 :root {
   --font-pixel: 'Pixelify Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
-  --font-ui: 'Nunito Variable', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+  --font-ui: 'IBM Plex Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
   --font-mono: 'Fira Code', 'Courier New', monospace;
 
-  --outline: #3b2117;
-  --wood-dark: #7c4526;
-  --wood: #b87440;
-  --wood-light: #d99c60;
-  --paper: #f8e8c4;
-  --paper-light: #fff6df;
-  --paper-shade: #e6c993;
-  --ink: #3b2117;
-  --ink-soft: #6f4a30;
-  --leaf: #3f6b35;
-  --berry: #a83a30;
-  --gold: #edb93f;
+  /* --ink and --paper match INK and PAPER in PixelIcon/icons.ts */
+  --ink: #111;
+  --paper: #fffdf6;
+  --ink-soft: #4d4a44;
+  --accent: #ffc92e; /* each window overrides this with its app's colour */
 
   --menubar-height: 36px;
-  --dock-height: 92px;
-  --titlebar-height: 40px;
+  --taskbar-height: 44px;
   --mobile-statusbar-height: calc(44px + env(safe-area-inset-top, 0px));
-
-  /* Outline drawn on four sides only, which leaves pixel-notched corners */
-  --notched: 0 -3px 0 var(--outline), 0 3px 0 var(--outline), -3px 0 0 var(--outline), 3px 0 0 var(--outline);
-  --bevel: inset 0 3px 0 var(--wood-light), inset 0 -3px 0 var(--wood-dark);
 }
 
 html, body, #root {
@@ -34,13 +22,10 @@ html, body, #root {
   overflow: hidden;
   font-family: var(--font-ui);
   color: var(--ink);
-  background: var(--outline);
 }
 
 button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+svg { display: block; }
 
-:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
-
-::selection { background: var(--gold); color: var(--ink); }
-
-* { scrollbar-color: var(--wood) var(--paper-shade); }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+::selection { background: var(--ink); color: var(--paper); }

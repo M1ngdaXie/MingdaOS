@@ -1,4 +1,5 @@
 import type { KeyboardEvent } from 'react';
+import './apps.css';
 import { useEffect, useRef, useState } from 'react';
 
 interface Line { type: 'input' | 'output'; text: string; key: number }
@@ -72,7 +73,7 @@ const COMMANDS: Record<string, string[]> = {
   neofetch: [
     '        .          mingda@doitou-sv',
     '       .:.         ----------------',
-    '      .:!:.        OS: MingdaOS 1.1',
+    '      .:!:.        OS: MingdaOS 1.2',
     '     .:!!!:.       Host: Vultr VPS',
     '    .::!!!::.      Kernel: Ubuntu 24.04',
     '   .:::!!!:::.     RAM: 4GB',
@@ -151,11 +152,12 @@ export default function Terminal() {
 
   return (
     <div
+      className="terminal"
       style={{
         fontFamily: 'var(--font-mono)',
         fontSize: 13,
-        color: '#f3dfb6',
-        background: '#2a1a14',
+        color: '#33ff33',
+        background: '#000',
         padding: '12px 16px',
         height: '100%',
         display: 'flex',
@@ -167,7 +169,7 @@ export default function Terminal() {
       <div style={{ flex: 1, overflowY: 'auto' }}>
         {lines.map((line) => (
           <div key={line.key} style={{
-            color: line.type === 'input' ? '#edb93f' : '#f3dfb6',
+            color: line.type === 'input' ? '#d8ff66' : '#33ff33',
             whiteSpace: 'pre',
             lineHeight: 1.6,
           }}>
@@ -177,7 +179,7 @@ export default function Terminal() {
         <div ref={bottomRef} />
       </div>
       <div style={{ display: 'flex', alignItems: 'center', marginTop: 4 }}>
-        <span style={{ color: '#edb93f', whiteSpace: 'nowrap' }}>{PROMPT}</span>
+        <span style={{ color: '#d8ff66', whiteSpace: 'nowrap' }}>{PROMPT}</span>
         <input
           ref={inputRef}
           value={input}
@@ -188,10 +190,10 @@ export default function Terminal() {
             background: 'transparent',
             border: 'none',
             outline: 'none',
-            color: '#f3dfb6',
+            color: '#33ff33',
             fontFamily: 'var(--font-mono)',
             fontSize: 13,
-            caretColor: '#edb93f',
+            caretColor: '#9aff7a',
           }}
           aria-label="Terminal input"
           spellCheck={false}
